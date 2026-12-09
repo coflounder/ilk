@@ -2,7 +2,7 @@
 id: dec-groups-not-ordinals
 title: Directories are grouped, and ordering lives in a generated index
 status: current
-updated: 2026-08-07
+updated: 2026-12-09
 covers:
   - internal/manifest/manifest.go
   - internal/engine/desired.go
@@ -74,8 +74,7 @@ the directories it lists because it is derived from them.
   handles it: managed files are deleted, seeded files are left behind with a note, and
   a non-empty directory is reported rather than removed.
 - Existing repositories must move their own files. ilk creates the new directories and
-  cleans up what it owns, but it will not move a document a human wrote — see the
-  upgrade note in the log entry for 2026-08-07.
+  cleans up what it owns, but it will not move a document a human wrote.
 - **`ilk layer validate` cannot check a templated group reference.** `group: "{{ .Vars.group }}"`
   has no value until a repository supplies one, so those are checked at plan time
   instead, where the group is resolved and the error can name it.
