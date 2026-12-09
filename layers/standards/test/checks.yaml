@@ -1,0 +1,22 @@
+# Every case states what it defends, so a failure here is actionable.
+- check: standards.retired-names
+  fixture: retired-name-left
+  expect: fail
+  why: A retired name still written outside GLOSSARY.md is the drift this check exists to stop.
+- check: standards.retired-names
+  fixture: clean
+  expect: pass
+  why: The glossary itself and a path its row allows may keep the old name; firing there would teach people to delete history.
+
+- check: standards.migrations
+  fixture: two-open-migrations
+  expect: fail
+  why: Two open migrations of one system is the second transition starting before the first finished.
+- check: standards.migrations
+  fixture: done-too-early
+  expect: fail
+  why: A plan marked done while the old way is still in the tree describes a finish that has not happened.
+- check: standards.migrations
+  fixture: clean
+  expect: pass
+  why: One open migration with its old code still present is the normal state while the work is under way.

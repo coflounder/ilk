@@ -1,0 +1,62 @@
+id: ilk/standards
+version: 0.1.0
+summary: A short set of engineering standards as always-on instructions, with checks that keep one word per thing and one open migration per system.
+facets:
+  arc: quality
+  kind: gate
+for: [any]
+ilk: ">=0.2.0"
+examples:
+  - ilk check --only standards.retired-names
+  - ilk check --only standards.migrations
+
+variables:
+  plans_dir:
+    default: docs/plans
+    description: >-
+      Where this repository keeps plans. A plan whose frontmatter names a
+      `system:` is a migration, and the migrations check reads it.
+
+# The standards are the same text in every repository that adopts them. Shipping
+# them as a layer's instructions makes a hand edit fail ilk.drift and turns a
+# change to the standards into a version bump each repository takes deliberately.
+instructions:
+  - id: standards
+    src: instructions/standards.md.tmpl
+    budget: 220
+
+files:
+  - src: bin/retired_names.py
+    dest: .ilk/bin/standards-retired-names.py
+    mode: managed
+    exec: true
+  - src: bin/migrations.py
+    dest: .ilk/bin/standards-migrations.py
+    mode: managed
+    exec: true
+
+checks:
+  - id: standards.retired-names
+    title: No name that GLOSSARY.md retired is still written
+    run: python3 .ilk/bin/standards-retired-names.py .
+    fix: >-
+      Each line above names a file, a line and the word to write instead. Rewrite the
+      line with the current name. If the line records the past and has to keep the old
+      name (a log entry, a changelog), add its path as a glob to that row's "Allowed in"
+      cell in GLOSSARY.md. Retire a name in the same change as the rename that replaced
+      it, by adding a row to the "Retired names" table.
+
+  - id: standards.migrations
+    title: One open migration per system, and a finished one has left nothing behind
+    run: 'python3 .ilk/bin/standards-migrations.py . --plans "{{ .Vars.plans_dir }}"'
+    fix: >-
+      Two open plans for one system: finish one, or fold the second into it as a step;
+      if both must go ahead, the repository's owner decides which waits. An open plan
+      without retires: needs the path globs where the old way lives. A plan marked done
+      with files still under retires: is not done; delete those files or set it back
+      to active.
+
+contribution:
+  repo: coflounder/ilk
+  path: layers/standards
+  guidelines: CONTRIBUTING.md

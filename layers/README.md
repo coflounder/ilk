@@ -23,6 +23,7 @@ built-in layers, so a fresh repository still needs no network.
 | [`gh-projects`](gh-projects/) | A GitHub Project made to match the plan — the record is the source of truth, and an ambiguous match refuses rather than guesses |
 | [`autoresearch`](autoresearch/) | A finding about the world outside the repository cites its sources, says what would change its conclusion, and expires on a date |
 | [`deprecation`](deprecation/) | A deprecation carries a removal date the checks hold you to, and says when the removal is actually finished |
+| [`standards`](standards/) | Seven engineering standards every session reads; a retired name is not written again, and a system has one open migration at a time |
 | [`pr-prep`](pr-prep/) | A pull request description is derived from the plan — outcome, criteria, evidence — rather than written from memory |
 | [`infra`](infra/) | `preview` is agent work and `up` is human work; every stack has a project file and none carries a plaintext secret. Pulumi by default, Terraform by changing two settings |
 | [`routine`](routine/) | Scheduled work is a document with an owner, a budget and a review date, and what actually runs it is generated from that document |
