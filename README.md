@@ -45,7 +45,6 @@ Layers group the directories they introduce, so the root stays legible as you ad
 docs/            README.md is a generated index of what is below
   reference/     what is true now
   plans/         what we intend to build
-  log/           what happened, dated
 scratch/         rough notes, ungoverned and gitignored on purpose
 ```
 
@@ -227,7 +226,7 @@ them, and `ilk rm` refuses them.
 
 | Core | What it does |
 |---|---|
-| `record` | The project record: what is true, what is intended, what happened, plus the checks that keep it honest |
+| `record` | The project record: what is true and what is intended, plus the checks that keep it honest |
 | `toolkit` | The skills an agent needs to operate ilk here — add, configure, apply, resolve a conflict, write a layer |
 
 The core tier is implied, so the config lists a core layer only while it carries a

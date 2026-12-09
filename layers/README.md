@@ -130,10 +130,10 @@ whether the interface generalises.
 
 ### `release-notes` — assembled from the record, not from memory
 
-Derive a changelog from `docs/log/` entries and the plans marked accepted since the
-last release, rather than having somebody reconstruct it from commit messages.
+Derive a changelog from the plans marked accepted and the pull requests merged since
+the last release, rather than having somebody reconstruct it from commit messages.
 
-**Decided.** The record already holds what happened and what was accepted; a release
+**Decided.** The record and the pull requests already hold what was accepted and what changed; a release
 note written by hand is that same information typed a second time, less accurately.
 Pairs with `pr-prep`, which does the same derivation one scope down.
 

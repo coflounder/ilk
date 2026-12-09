@@ -80,7 +80,7 @@ checks:
     fix: >-
       The removal is finished — nothing the notice covers is left in the tree. Retire
       the document: `ilk archive it <file>` if this repository has an archive, otherwise
-      delete it and record the removal with `ilk record log "removed ..."`. A notice for
+      delete it, and say in the commit what was removed. A notice for
       code that no longer exists describes the past as the present, and it is the one
       deprecation nobody ever thinks to close. If instead the paths are wrong — a
       rename, a typo, a directory that moved — correct `covers:` so the notice measures
