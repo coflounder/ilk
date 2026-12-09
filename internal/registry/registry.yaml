@@ -125,6 +125,13 @@ layers:
     for: [library, service]
     requires: [record.docs]
 
+  - id: ilk/standards
+    source: gh:coflounder/ilk/layers/standards
+    summary: A short set of engineering standards as always-on instructions, with checks that keep one word per thing and one open migration per system.
+    arc: quality
+    kind: gate
+    for: [any]
+
   - id: ilk/pr-prep
     source: gh:coflounder/ilk/layers/pr-prep
     summary: Pull request descriptions derived from the plan document rather than written from memory — the outcome, the acceptance criteria and the evidence, assembled by a command instead of recalled.
