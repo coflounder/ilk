@@ -40,8 +40,8 @@
           "path": "docs/README.md",
           "mode": "region",
           "region": "index",
-          "hash": "sha256:0fb0ec3a62f6114c20e88a8314a6d8bcc01a1537a93e1f8b74126d96f488cfc9",
-          "delivered": "sha256:0fb0ec3a62f6114c20e88a8314a6d8bcc01a1537a93e1f8b74126d96f488cfc9",
+          "hash": "sha256:117460e71cea636a1cc791c62ad70fbbf7f0a26a7b8daf6bccd85a4ccc240045",
+          "delivered": "sha256:117460e71cea636a1cc791c62ad70fbbf7f0a26a7b8daf6bccd85a4ccc240045",
           "created_file": true,
           "owner": "ilk/core"
         }
@@ -76,7 +76,7 @@
       "id": "ilk/maintainer",
       "kind": "layer",
       "version": "0.2.0",
-      "source": "/home/claude/coflounder/ilk/.ilk/layers/maintainer",
+      "source": "/home/claude/ilk/.ilk/layers/maintainer",
       "digest": "sha256:3091feeceea1add8901188b392422d7416b55753e1b96b76c93ff09c8a6d600c",
       "vars": {
         "group": "docs",
@@ -115,12 +115,11 @@
     {
       "id": "ilk/record",
       "kind": "layer",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "source": "builtin",
-      "digest": "sha256:fc89e5021128e5b631424279dea6866380d59450ba0b65ea0f9825d1b021e156",
+      "digest": "sha256:fdb95ca2d71aa54716e7a6c01ec725d6535a3d6a6e171e3635e5d8c410f5a2ed",
       "vars": {
         "group": "docs",
-        "log_dir": "log",
         "max_age_days": "0",
         "plans_dir": "plans",
         "reference_dir": "reference",
@@ -139,8 +138,8 @@
         {
           "path": ".ilk/bin/ilk-record-new.sh",
           "mode": "managed",
-          "hash": "sha256:9b9f4a791d2327ba8ef8e76a96fafb4863fa66da4b9275720ffbb95f11f97ff5",
-          "delivered": "sha256:9b9f4a791d2327ba8ef8e76a96fafb4863fa66da4b9275720ffbb95f11f97ff5",
+          "hash": "sha256:d814842179646b65fb09a4b66567c29c24e36c9d78664ef0a812f8f8987a897f",
+          "delivered": "sha256:d814842179646b65fb09a4b66567c29c24e36c9d78664ef0a812f8f8987a897f",
           "created_file": true,
           "owner": "ilk/record",
           "exec": true
@@ -158,24 +157,8 @@
           "path": "AGENTS.md",
           "mode": "region",
           "region": "instructions",
-          "hash": "sha256:bd206f612ebc5e1f1f256eaa69513f98aace0dfce918fe9ed9b6f86351661571",
-          "delivered": "sha256:bd206f612ebc5e1f1f256eaa69513f98aace0dfce918fe9ed9b6f86351661571",
-          "owner": "ilk/record"
-        },
-        {
-          "path": "docs/log",
-          "mode": "dir",
-          "owner": "ilk/record"
-        },
-        {
-          "path": "docs/log/.gitkeep",
-          "mode": "managed",
-          "hash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-          "owner": "ilk/record"
-        },
-        {
-          "path": "docs/log/README.md",
-          "mode": "create-only",
+          "hash": "sha256:07e738cfbab3a4e72f7113036e2f58a58d5973cab4c23086be1a757976dc6b80",
+          "delivered": "sha256:07e738cfbab3a4e72f7113036e2f58a58d5973cab4c23086be1a757976dc6b80",
           "owner": "ilk/record"
         },
         {
@@ -252,7 +235,7 @@
       "id": "ilk/session-summaries",
       "kind": "layer",
       "version": "0.1.0",
-      "source": "/home/claude/coflounder/ilk/layers/session-summaries",
+      "source": "/home/claude/ilk/layers/session-summaries",
       "digest": "sha256:37e555f9db4e9900f60cfed21b1c1923177557df9e93fe7c31a8e53db7ddf1cd",
       "files": [
         {
@@ -379,8 +362,8 @@
         {
           "path": ".agents/skills/update-record/SKILL.md",
           "mode": "managed",
-          "hash": "sha256:2675e8d773db6703414cb9565a185ec242697645d51b85bdcf4161a46c75d8c3",
-          "delivered": "sha256:2675e8d773db6703414cb9565a185ec242697645d51b85bdcf4161a46c75d8c3",
+          "hash": "sha256:db29d1c4f93fa92456acd75c0fa6347788cbd7cc91a93ab0d6d61dedd8cd246c",
+          "delivered": "sha256:db29d1c4f93fa92456acd75c0fa6347788cbd7cc91a93ab0d6d61dedd8cd246c",
           "created_file": true,
           "owner": "target:agents-md"
         },
@@ -424,14 +407,6 @@
           "mode": "managed",
           "hash": "sha256:5622273ade0773340e7f929595fd28a5f849d97e32e10ecc06223099df8ec5ec",
           "delivered": "sha256:5622273ade0773340e7f929595fd28a5f849d97e32e10ecc06223099df8ec5ec",
-          "created_file": true,
-          "owner": "target:claude-code"
-        },
-        {
-          "path": ".claude/commands/record-log.md",
-          "mode": "managed",
-          "hash": "sha256:3de91dfde8239cffe01218cf9e1fa350f0848d523df18685d6ae4a8e69eb08b7",
-          "delivered": "sha256:3de91dfde8239cffe01218cf9e1fa350f0848d523df18685d6ae4a8e69eb08b7",
           "created_file": true,
           "owner": "target:claude-code"
         },

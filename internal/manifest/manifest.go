@@ -227,7 +227,7 @@ type Group struct {
 // the common shapes mean the same thing everywhere and two unrelated layers
 // naming `docs` agree about what it is.
 var CanonicalGroups = []Group{
-	{Name: "docs", Purpose: "The project record — what is true, what is intended, and what happened.", Order: 10},
+	{Name: "docs", Purpose: "The project record — what is true and what is intended.", Order: 10},
 	{Name: "infra", Purpose: "How this project is deployed and operated, as code.", Order: 20},
 	{Name: "ops", Purpose: "Running the thing: runbooks, incidents, on-call.", Order: 30},
 }

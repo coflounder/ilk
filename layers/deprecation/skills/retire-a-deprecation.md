@@ -33,11 +33,8 @@ Retire it:
 ilk archive it {{ index .Caps "record.docs" }}/DEPRECATED-batch-import.md
 ```
 
-If this repository has no archive, delete the file and record what happened:
-
-```
-ilk record log "removed the batch import path"
-```
+If this repository has no archive, delete the file, and say in the commit what was
+removed.
 
 One thing to rule out first: the paths may be wrong rather than gone. A rename, a
 moved directory, or a typo in `covers:` produces exactly the same reading. Look at

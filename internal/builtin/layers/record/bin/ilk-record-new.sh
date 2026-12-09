@@ -1,25 +1,21 @@
 #!/bin/sh
 # Create a record document with the naming and frontmatter already correct.
 #
-#   ilk record new <docs|plans|log> <title>
-#   ilk record log <title>
+#   ilk record new <docs|plans> <title>
 #
 # Managed by ilk — edits are overwritten on the next `ilk apply`.
 set -eu
 
 DOCS_DIR='{{ index .Caps "record.docs" }}'
 PLANS_DIR='{{ index .Caps "record.plans" }}'
-LOG_DIR='{{ index .Caps "record.log" }}'
 
 usage() {
 	cat >&2 <<EOF
-usage: ilk record new <docs|plans|log> <title>   create a document
-       ilk record log <title>                    append a dated entry
+usage: ilk record new <docs|plans> <title>   create a document
 
 The record lives under:
   docs   $DOCS_DIR
   plans  $PLANS_DIR
-  log    $LOG_DIR
 
 A full path works too, if you would rather be explicit.
 EOF
@@ -36,14 +32,12 @@ title=$*
 
 # Accept the short name a person would say as well as the path it resolves to,
 # so moving the record into a group does not change how the command is typed.
-kind=""
 case "$dir" in
-docs | doc | reference | "$DOCS_DIR") dir=$DOCS_DIR kind=doc ;;
-plans | plan | "$PLANS_DIR") dir=$PLANS_DIR kind=doc ;;
-log | logs | "$LOG_DIR") dir=$LOG_DIR kind=log ;;
+docs | doc | reference | "$DOCS_DIR") dir=$DOCS_DIR ;;
+plans | plan | "$PLANS_DIR") dir=$PLANS_DIR ;;
 *)
 	echo "ilk record: no record directory called \"$dir\"" >&2
-	echo "  fix: use docs, plans or log — or one of $DOCS_DIR, $PLANS_DIR, $LOG_DIR" >&2
+	echo "  fix: use docs or plans — or one of $DOCS_DIR, $PLANS_DIR" >&2
 	exit 1
 	;;
 esac
@@ -66,28 +60,12 @@ fi
 
 today=$(date +%Y-%m-%d)
 
-case "$kind" in
-log)
-	file="$dir/$today-$slug.md"
-	[ ! -e "$file" ] || { echo "ilk record: $file already exists" >&2; exit 1; }
-	cat >"$file" <<EOF
----
-date: $today
-title: $title
----
-
-# $title
-
-<!-- What happened, and what a future reader would otherwise have to reconstruct. -->
-EOF
-	;;
-*)
-	# Documents and plans take an uppercase type prefix. Default to a generic one
-	# and tell the caller to sharpen it — the grammar allows any 2-6 letter type.
-	prefix=${ILK_RECORD_TYPE:-DOC}
-	file="$dir/$prefix-$slug.md"
-	[ ! -e "$file" ] || { echo "ilk record: $file already exists" >&2; exit 1; }
-	cat >"$file" <<EOF
+# Documents and plans take an uppercase type prefix. Default to a generic one
+# and tell the caller to sharpen it — the grammar allows any 2-6 letter type.
+prefix=${ILK_RECORD_TYPE:-DOC}
+file="$dir/$prefix-$slug.md"
+[ ! -e "$file" ] || { echo "ilk record: $file already exists" >&2; exit 1; }
+cat >"$file" <<EOF
 ---
 id: $(printf '%s' "$prefix-$slug" | tr '[:upper:]' '[:lower:]')
 title: $title
@@ -105,8 +83,6 @@ covers:
 
 <!-- Present tense, current state. -->
 EOF
-	;;
-esac
 
 echo "$file"
 if [ "${prefix:-}" = "DOC" ]; then

@@ -101,7 +101,7 @@ This is what lets a gate layer work in a Rust repo and a Python repo without kno
 either exists, and what lets your layer compose with layers you have never seen.
 
 Conventional capabilities: `test.command`, `lint.command`, `build.command`,
-`format.command`, `record.docs`, `record.log`.
+`format.command`, `record.docs`, `record.plans`, `record.scratch`.
 
 An unmet requirement is a warning, not a failure. The layer still lands; checks that
 need the capability skip with a message saying how to supply it.

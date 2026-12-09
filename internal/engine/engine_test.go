@@ -191,7 +191,7 @@ func TestAddThenRemoveRestoresTheRepository(t *testing.T) {
 // isSeeded reports whether a leftover file is one ilk deliberately hands over.
 func isSeeded(path string) bool {
 	switch path {
-	case "docs/reference/README.md", "docs/plans/README.md", "docs/log/README.md",
+	case "docs/reference/README.md", "docs/plans/README.md",
 		"scratch/README.md", ".github/workflows/ilk.yml":
 		return true
 	}

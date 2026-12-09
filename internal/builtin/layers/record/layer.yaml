@@ -1,6 +1,6 @@
 id: ilk/record
-version: 0.2.0
-summary: The project record — what is true, what is intended, what happened — plus the checks that keep it honest.
+version: 0.3.0
+summary: The project record — what is true and what is intended — plus the checks that keep it honest.
 facets:
   arc: context
   kind: record
@@ -8,7 +8,6 @@ for: [any]
 ilk: ">=0.2.0"
 examples:
   - ilk record new docs "Payments overview"
-  - ilk record log "Moved retries into the gateway"
   - ilk check --only record
 
 # Each capability carries the path it names, so a layer that needs the plans can
@@ -16,7 +15,6 @@ examples:
 provides:
   record.docs: "{{ .Vars.group }}/{{ .Vars.reference_dir }}"
   record.plans: "{{ .Vars.group }}/{{ .Vars.plans_dir }}"
-  record.log: "{{ .Vars.group }}/{{ .Vars.log_dir }}"
   record.scratch: "{{ .Vars.scratch_dir }}"
 
 variables:
@@ -24,7 +22,7 @@ variables:
     default: docs
     description: >-
       The top-level grouping the record lives under. One folder at the root
-      holding four, rather than four at the root — which is what keeps a
+      holding the record, rather than each part at the root — which is what keeps a
       repository navigable as layers accumulate.
   reference_dir:
     default: reference
@@ -32,9 +30,6 @@ variables:
   plans_dir:
     default: plans
     description: Where intent lives, inside the group.
-  log_dir:
-    default: log
-    description: Where history lives, inside the group.
   scratch_dir:
     default: scratch
     description: >-
@@ -66,13 +61,8 @@ dirs:
     order: 20
     purpose: What we intend to build, and what must be true before it is accepted.
     keep: true
-  - group: "{{ .Vars.group }}"
-    name: "{{ .Vars.log_dir }}"
-    order: 30
-    purpose: What happened — dated entries, append-only in spirit.
-    keep: true
   - path: "{{ .Vars.scratch_dir }}"
-    purpose: Rough notes. Ungoverned on purpose, so the other three stay clean.
+    purpose: Rough notes. Ungoverned on purpose, so the record stays clean.
     keep: true
     ignore: true
 
@@ -82,9 +72,6 @@ files:
     mode: create-only
   - src: templates/plans-README.md.tmpl
     dest: '{{ index .Caps "record.plans" }}/README.md'
-    mode: create-only
-  - src: templates/log-README.md.tmpl
-    dest: '{{ index .Caps "record.log" }}/README.md'
     mode: create-only
   - src: templates/scratch-README.md.tmpl
     dest: '{{ index .Caps "record.scratch" }}/README.md'
@@ -122,15 +109,6 @@ checks:
         - '{{ index .Caps "record.plans" }}'
       require: [id, title, status, updated]
       exempt: [README.md]
-  - id: record.log-frontmatter
-    kind: builtin.frontmatter
-    title: Log entries carry the required frontmatter
-    fix: "Add `date` and `title` to the entry's YAML frontmatter, or create entries with `ilk record log \"...\"`."
-    args:
-      dirs:
-        - '{{ index .Caps "record.log" }}'
-      require: [date, title]
-      exempt: [README.md]
   - id: record.naming
     kind: builtin.naming
     title: Record filenames follow the grammar the parser knows
@@ -143,9 +121,6 @@ checks:
         - dir: '{{ index .Caps "record.plans" }}'
           pattern: "^[A-Z]{2,6}-[a-z0-9]+(-[a-z0-9]+)*\\.md$"
           example: PLAN-billing-rewrite.md
-        - dir: '{{ index .Caps "record.log" }}'
-          pattern: "^\\d{4}-\\d{2}-\\d{2}-[a-z0-9]+(-[a-z0-9]+)*\\.md$"
-          example: 2026-08-06-shipped-billing.md
       exempt: [README.md]
   - id: record.links
     kind: builtin.links
@@ -155,7 +130,6 @@ checks:
       dirs:
         - '{{ index .Caps "record.docs" }}'
         - '{{ index .Caps "record.plans" }}'
-        - '{{ index .Caps "record.log" }}'
   - id: record.stale
     kind: builtin.stale
     title: Documents have not fallen behind the code they describe
@@ -182,25 +156,18 @@ hooks:
   - event: pre-commit
     name: ilk-record-check
     blocking: true
-    run: ilk check --only record.frontmatter,record.log-frontmatter,record.naming,record.links
+    run: ilk check --only record.frontmatter,record.naming,record.links
 
 commands:
   - name: new
     summary: Create a record document with correct naming and frontmatter
     args:
-      - {name: kind, required: true, usage: "docs, plans or log — or the directory itself"}
+      - {name: kind, required: true, usage: "docs or plans — or the directory itself"}
       - {name: title, required: true, variadic: true, usage: the document's title; the file name is made from it}
     examples:
       - ilk record new docs "Payments overview"
       - ilk record new plans "Checkout totals"
     run: .ilk/bin/ilk-record-new.sh
-  - name: log
-    summary: Append a dated entry to the log
-    args:
-      - {name: title, required: true, variadic: true, usage: "what happened, in a line"}
-    examples:
-      - ilk record log "Moved retries into the gateway"
-    run: .ilk/bin/ilk-record-new.sh log
   - name: review
     summary: "Show what changed under a document's covers: paths, then record that you have read it"
     args:

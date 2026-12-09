@@ -34,18 +34,14 @@ this whole directory structure exists to prevent.
    | Case | Action |
    |---|---|
    | Still accurate | Run `ilk record review <file>` — it records the date for you, after showing you what you are signing off on. |
-   | Now wrong | Fix the prose. Present tense, current state. Do not annotate the change inline — the log is where "it used to be X" lives. |
+   | Now wrong | Fix the prose. Present tense, current state. Do not annotate the change inline — the pull request and the commit are where "it used to be X" lives. |
    | Now obsolete | Set `status: superseded`, link forward to whatever replaced it. Deleting it loses the reasoning that makes the replacement legible. |
 
-4. **Write a log entry if something happened** that a future reader would need to
-   reconstruct: `ilk record log "Moved retries into the gateway"`. A doc update alone
-   records what is now true; the log records that it changed and why.
-
-5. **Check the `covers:` list itself.** If the subsystem grew a new directory, or
+4. **Check the `covers:` list itself.** If the subsystem grew a new directory, or
    moved, the patterns need updating too — a pattern that matches nothing exempts the
    document from ever being checked again, which is worse than no check at all.
 
-6. **Re-run `ilk check`.** It is the arbiter, not your judgement about whether you got
+5. **Re-run `ilk check`.** It is the arbiter, not your judgement about whether you got
    everything. If it still fails, the failure names its own fix.
 
 ## What not to do

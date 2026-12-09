@@ -1,15 +1,15 @@
 This repository keeps a **project record** next to the code. Agents cannot inherit
 what was never written down, so anything a future session would need to know goes
-in a file, not in a chat.
+in a file, not in a chat. What happened, and why, belongs in the pull request and
+the commit; the record holds what is true now and what is intended.
 
 | Directory | Holds | Filename grammar |
 |---|---|---|
 | `{{ index .Caps "record.docs" }}/` | What is true now | `ARCH-system-overview.md` — uppercase type, kebab slug |
 | `{{ index .Caps "record.plans" }}/` | What we intend to build, and what "accepted" means | `PLAN-billing-rewrite.md` |
-| `{{ index .Caps "record.log" }}/` | What happened, dated | `2026-08-06-shipped-billing.md` |
 | `{{ index .Caps "record.scratch" }}/` | Rough notes. Ungoverned, unchecked, gitignored | anything |
 
-The first three sit together under `{{ .Vars.group }}/`, whose `README.md` indexes
+The first two sit together under `{{ .Vars.group }}/`, whose `README.md` indexes
 them. Create documents with `ilk record new <dir> <title>` so the naming and
 frontmatter are right the first time. Documents in `{{ index .Caps "record.docs" }}/`
 also declare `covers:` — the paths they describe. Staleness is measured against
@@ -19,7 +19,7 @@ subject changes.
 Rules that matter:
 
 - **Put rough thinking in `{{ index .Caps "record.scratch" }}/`.** It exists so the
-  other three stay clean. A governed system needs an ungoverned annex, or the
+  record stays clean. A governed system needs an ungoverned annex, or the
   governance leaks.
 - **Never edit inside an `ilk:begin` / `ilk:end` block.** Those lines are generated.
 - **If your change touches a path some document `covers:`, that document is yours

@@ -10,7 +10,7 @@ updated: 2026-01-01
 Present tense, current state. If a statement in here is no longer true of the code,
 it is a bug in this directory.
 
-This is not a place for history (that is `../log/`) or for intent
+This is not a place for history (that is the pull request and the commit) or for intent
 (that is `../plans/`). "We are going to move to Postgres" does not belong
 here. "The system uses Postgres" does, once it does.
 
